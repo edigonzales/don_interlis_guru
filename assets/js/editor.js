@@ -78,19 +78,19 @@ function paint() {
       .join("\n") + "\n";
   syncScroll();
 }
-function locationLink(container, label, range, cls) {
-  if (!range || range.source !== "memory:/model.ili") {
-    container.append(element("div", label, cls));
-    return;
-  }
+function locationLink(container, label, range, cls, hint) {
+  const local = range?.source === "memory:/model.ili";
+  const item = element(local ? "button" : "div", label, cls);
+  if (hint) item.append(element("span", hint, "hint"));
+  container.append(item);
+  if (!local) return;
   const before = editor.value.slice(0, range.startOffset);
   const line = before.split("\n").length;
   const column = before.length - before.lastIndexOf("\n");
-  const button = element("button", label, cls);
-  button.append(
+  item.append(
     element("small", "Line " + line + ", col " + column, "position"),
   );
-  button.onclick = () => {
+  item.onclick = () => {
     editor.focus();
     editor.setSelectionRange(range.startOffset, range.endOffset);
     editor.scrollTop =
@@ -104,33 +104,17 @@ function locationLink(container, label, range, cls) {
       editor.clientWidth / 3;
     syncScroll();
   };
-  container.append(button);
-}
-function diagnostic(d) {
-  const args = Object.fromEntries(
-    (d.arguments || []).map((a) => [a.name, a.value]),
-  );
-  if (d.messageKey === "diagnostic.syntax.unexpected") {
-    return (
-      "Unexpected " +
-      args.actual +
-      ". Expected " +
-      args.expected +
-      ". Check the preceding declaration."
-    );
-  }
-  const description =
-    d.message ||
-    d.messageKey?.replace(/^diagnostic\./, "").replace(/[._]/g, " ") ||
-    d.phase;
-  return [
-    description,
-    ...Object.entries(args).map(([k, v]) => k + " = " + v),
-  ].join(" · ");
 }
 function render({ result, diagram }, elapsed) {
+  $("json").textContent = JSON.stringify(result, null, 2);
+  if (result.outcome === "cancelled") {
+    $("status").textContent = "Compilation cancelled.";
+    return;
+  }
   const ok = result.outcome === "succeeded";
-  const count = result.diagnostics.length;
+  const diagnostics =
+    result.outcome === "failed" ? [result.diagnostic] : result.diagnostics;
+  const count = diagnostics.length;
   const title = ok ? "✓ Compilation succeeded" : "⚠ Compilation failed";
   $("status").replaceChildren(
     element("strong", title, ok ? "success" : "failure"),
@@ -140,15 +124,15 @@ function render({ result, diagram }, elapsed) {
       "metrics",
     ),
   );
-  for (const d of result.diagnostics) {
+  for (const d of diagnostics) {
     locationLink(
       $("diagnostics"),
-      d.severity + " · " + d.code + " — " + diagnostic(d),
+      d.severity + " · " + d.code + " — " + d.message,
       d.range,
       "issue",
+      d.hint,
     );
   }
-  $("json").textContent = JSON.stringify(result, null, 2);
   $("structure").textContent = !ok
     ? "Resolve the diagnostics and compile again."
     : !diagram

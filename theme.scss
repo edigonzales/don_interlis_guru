@@ -562,8 +562,11 @@ main p code {
 .lab-foot {
   color: var(--muted);
 }
+.issue .hint,
 .position {
   display: block;
+}
+.position {
   font-size: 12px;
 }
 #status strong {

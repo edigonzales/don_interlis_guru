@@ -5,16 +5,16 @@
     "tool": "interlis-compiler",
     "version": "0.2.0-SNAPSHOT",
     "apiVersion": "0.25",
-    "diagnosticCatalogVersion": "interlis-diagnostics/v4",
+    "diagnosticCatalogVersion": "interlis-diagnostics/v5",
     "protocol": "interlis.compiler/3.1",
     "languageProfiles": "2.3, 2.4",
     "formatVersion": "2.0",
     "diagramSchemaVersion": "1.0",
-    "gitCommit": "990dad26c0c82b57f89b1d0ef77e910d3b75912d"
+    "gitCommit": "8cc5062e346fe735a20240828d39421b678066a4"
   },
-  "gitCommit": "990dad26c0c82b57f89b1d0ef77e910d3b75912d",
+  "gitCommit": "8cc5062e346fe735a20240828d39421b678066a4",
   "artifacts": {
-    "interlis-wasm-teavm/build/web/interlis-compiler.wasm": "7dd3ac7475d652e95de2af07ab20cab4d7ff9a38b557a269522dec733f168b99",
+    "interlis-wasm-teavm/build/web/interlis-compiler.wasm": "59c1cdd3dbc429bc286710457dd44539cbfaf44cd2a2a6e417d4f230f5cc7fba",
     "interlis-wasm-teavm/build/web/interlis-compiler.wasm-runtime.js": "d81c1f2df55a6bf5a2806346907000a06743542db279d80e49ceea6f87ef7406"
   },
   "resources": {
@@ -43,8 +43,8 @@
       "bytes": 1549
     },
     "interlis-compiler.wasm": {
-      "sha256": "7dd3ac7475d652e95de2af07ab20cab4d7ff9a38b557a269522dec733f168b99",
-      "bytes": 5058004
+      "sha256": "59c1cdd3dbc429bc286710457dd44539cbfaf44cd2a2a6e417d4f230f5cc7fba",
+      "bytes": 5106783
     },
     "interlis-compiler.wasm-runtime.js": {
       "sha256": "d81c1f2df55a6bf5a2806346907000a06743542db279d80e49ceea6f87ef7406",
@@ -83,8 +83,8 @@
       "bytes": 2718
     },
     "types/interlis-wasm-teavm/src/main/typescript/compiler-protocol.d.ts": {
-      "sha256": "ac66318fe51d2c2699310413a4fb6dd96bbd5862a852284d5e4ba1b601ce5be6",
-      "bytes": 10209
+      "sha256": "82408479795cfcce5bd16f4eb3d2e593e3f15282b1f14c200782419c113f5ac6",
+      "bytes": 10480
     },
     "types/interlis-wasm-teavm/src/main/typescript/worker-host.d.ts": {
       "sha256": "9affba43f8c0980adc5184a72928ad50b6e3daa7e74f2868bcbff1db300f3253",

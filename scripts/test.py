@@ -125,6 +125,36 @@ with sync_playwright() as p:
         source.press("Control+Enter")
         success()
 
+    def repair_missing_semicolon(line, *, keyboard=False):
+        issue = loc(".issue")
+        expect(issue).to_have_count(1)
+        result = json.loads(loc("#json").text_content())
+        assert result["outcome"] == "rejected"
+        (diagnostic,) = result["diagnostics"]
+        assert diagnostic["code"] == "ILI-SYN-0008"
+        assert diagnostic["message"] == "Missing ';' after attribute 'Name'."
+        expect(issue).to_have_text(
+            f"ERROR · ILI-SYN-0008 — {diagnostic['message']} Line {line}, col 32",
+            use_inner_text=True,
+        )
+        text = source.input_value()
+        offset = text.index("TEXT*100") + len("TEXT*100")
+        span = diagnostic["range"]
+        assert span["startOffset"] == span["endOffset"] == offset
+        if keyboard:
+            issue.press("Enter")
+        else:
+            issue.click()
+        expect(source).to_be_focused()
+        assert source.evaluate("e=>[e.selectionStart,e.selectionEnd]") == [offset, offset]
+        tab.keyboard.type(";")
+        assert source.input_value() == text[:offset] + ";" + text[offset:]
+        loc("#compile").click()
+        success()
+        expect(issue).to_have_count(0)
+        expect(loc("#structure")).to_contain_text("Name : ")
+        expect(loc("#structure")).to_contain_text("Height : ")
+
     tab.goto(base + "tools/compiler/", wait_until="networkidle")
     assert not workers and not any(".wasm" in u for u, m in requests)
     tab.keyboard.press("/")
@@ -162,6 +192,9 @@ with sync_playwright() as p:
     assert axes[0] != axes[1]
     title.evaluate("el=>el.style.removeProperty('font-variation-settings')")
     assert "0.34" in title.evaluate("el=>getComputedStyle(el).fontVariationSettings")
+    loc("#example").select_option("find-error")
+    repair_missing_semicolon(7)
+    assert source.input_value() == buildings
     loc("[role=tab]").first.press("ArrowRight")
     loc(".entity").first.press("Enter")
     assert selection() == "Building"
@@ -210,9 +243,7 @@ with sync_playwright() as p:
             "buffer": broken.encode(),
         }
     )
-    loc(".issue").first.press("Enter")
-    assert selection() == "Height"
-    check(source.input_value().replace("TEXT*100", "TEXT*100;"))
+    repair_missing_semicolon(8, keyboard=True)
     with tab.expect_download() as download:
         loc("#save").press("Enter")
     saved = download.value
@@ -237,12 +268,8 @@ with sync_playwright() as p:
             if i:
                 tab.reload()
             if key == "find-error":
-                loc(".issue").first.click()
-                assert selection() == "Height"
-                assert (
-                    source.input_value().replace("TEXT*100", "TEXT*100;") == buildings
-                )
-                check(buildings)
+                repair_missing_semicolon(7)
+                assert source.input_value() == buildings
             else:
                 success()
                 assert source.input_value().strip() == model
@@ -251,6 +278,16 @@ with sync_playwright() as p:
     tab.goto(base + "playground/?example=unknown")
     success()
     assert source.input_value() == buildings and loc("#notice").inner_text()
+    source.fill(
+        'INTERLIS 2.4; MODEL M AT "x" VERSION "1" = '
+        'DOMAIN Label=TEXT; Label=BOOLEAN; END M.'
+    )
+    loc("#compile").click()
+    expect(loc(".issue .hint")).to_be_visible()
+    (diagnostic,) = json.loads(loc("#json").text_content())["diagnostics"]
+    assert diagnostic["code"] == "ILI-SEM-0010"
+    expect(loc(".issue")).to_contain_text(diagnostic["message"])
+    expect(loc(".issue .hint")).to_have_text(diagnostic["hint"])
     assert not errors, errors
     assert all(
         u.startswith(base) and "privateMarker" not in u and method == "GET"

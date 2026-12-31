@@ -5,7 +5,7 @@ description: Trace a syntax diagnostic to an unfinished attribute declaration.
 
 [Chapter 02 · INTERLIS 2.4]{.eyebrow}
 
-Learn to work backwards from a diagnostic. Each attribute declaration ends with a semicolon. In this version of Buildings, the compiler reaches a new name while it is still reading the previous declaration.
+Each attribute declaration ends with a semicolon. In this version of Buildings, one is missing. Use the compiler message to find where it belongs.
 
 ```{.text model="FindError.ili"}
 ```
@@ -15,14 +15,14 @@ Learn to work backwards from a diagnostic. Each attribute declaration ends with 
 ## Try it yourself
 
 1. Open **Find the error** and read the failed result.
-2. Select the diagnostic. The editor highlights `Height`.
-3. Add a semicolon immediately after `TEXT*100` on the preceding line. Choose **Compile**.
+2. Select the message about `Name`. The cursor moves just after `TEXT*100` on line 7.
+3. Type `;` at the cursor and choose **Compile**.
 
 **Expected result.** The syntax error disappears. Both attributes appear in Structure.
 
 ::: {.tip}
 **Don’s tip**<br>
-A diagnostic marks where the compiler first ran out of valid choices. If an attribute looks correct, check the end of the line above it.
+A line break makes the model easier to read. The semicolon tells the compiler where the declaration ends.
 :::
 
 [← 01 First model](first-model.qmd) · [03 Inspect a parcel model →](parcel-model.qmd)

@@ -73,7 +73,9 @@ The script checks umlauts and axes before and after conversion. Recursive fixes 
 
 ### TeaVM WasmGC
 
-The reviewed runtime in `assets/browser/` is the pinned local cache. Restore it from the website commit for an identical build. The [manifest](assets/browser/build-manifest.json) records Web `aed08a589a56d9940197fdc037cae1b83bbb97c8`, Compiler `990dad26c0c82b57f89b1d0ef77e910d3b75912d`, API 0.25, protocol `interlis.compiler/3.1` and per-resource checksums. Gradle resolves moving SOGEO snapshots. A later upstream rebuild of the same Web revision may therefore change the compiler. Verify both commits and review API changes.
+The pinned runtime in `assets/browser/` includes local changes to syntax diagnostics and the Web bridge. The [manifest](assets/browser/build-manifest.json) records the base revisions of Web (`aed08a589a56d9940197fdc037cae1b83bbb97c8`) and Compiler (`8cc5062e346fe735a20240828d39421b678066a4`), API 0.25, protocol `interlis.compiler/3.1` and diagnostic catalog v5. The build predates the commits that capture the source changes ([Web f9513b7](https://github.com/edigonzales/interlis-web/commit/f9513b7) and [Compiler 2febed35](https://github.com/edigonzales/interlis-compiler/commit/2febed35)). Use the checked-in assets and verify their checksums for an identical runtime.
+
+The editor displays the bridge's English `message` and optional `hint` as plain text. It uses the returned source range for navigation, including zero-length insertion points. When updating the runtime, verify these fields with the browser suite. Gradle resolves moving SOGEO snapshots, so check both Web and Compiler revisions.
 
 In a **disposable clone** with JDK 25, Node.js 24.22.0 and npm, build the [upstream package](https://github.com/edigonzales/interlis-web/blob/main/docs/usage/browser.md) or obtain the complete matching successful CI artifact.
 
@@ -81,7 +83,7 @@ In a **disposable clone** with JDK 25, Node.js 24.22.0 and npm, build the [upstr
 git clone https://github.com/edigonzales/interlis-web.git .work/web
 (
   cd .work/web
-  git checkout --detach aed08a589a56d9940197fdc037cae1b83bbb97c8
+  git checkout --detach "${WEB_REVISION:?Set WEB_REVISION to the reviewed Web commit}"
   npm ci --prefix interlis-wasm-teavm
   ./gradlew "-PnodeExecutable=$(command -v node)" :interlis-wasm-teavm:prepareBrowserHarness
 )
