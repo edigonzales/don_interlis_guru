@@ -139,12 +139,16 @@ with sync_playwright() as p:
     buildings = source.input_value()
     assert len(workers) == 1
     assert len([u for u, m in requests if u.endswith(".wasm")]) == 1
-    for font in ["Recursive", "Atkinson Hyperlegible Next", "OpenMono"]:
+    for font in ["Source Sans 3", "Recursive", "Atkinson Hyperlegible Next", "OpenMono"]:
         assert tab.evaluate(
             'name=>[...document.fonts].some(f=>f.family.includes(name) && f.status==="loaded")',
             font,
         )
-    title = loc(".hero h1")
+    for heading in loc("main h1, main h2").all():
+        expect(heading).to_have_css("font-weight", "700")
+        assert "Source Sans 3" in heading.evaluate("el=>getComputedStyle(el).fontFamily")
+    title = loc(".navbar-title")
+    expect(title).to_have_css("font-weight", "800")
     axes = []
     for setting in [0, 1]:
         title.evaluate(

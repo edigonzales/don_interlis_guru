@@ -4,8 +4,8 @@ $body-color: #34393f;
 $charcoal: #2c3035;
 $font-family-sans-serif: "Atkinson Hyperlegible Next", Arial, sans-serif;
 $font-family-monospace: OpenMono, monospace;
-$headings-font-family: Recursive, sans-serif;
-$headings-font-weight: 800;
+$headings-font-family: "Source Sans 3", sans-serif;
+$headings-font-weight: 700;
 $border-color: #dde1e6;
 $navbar-bg: white;
 $navbar-fg: $body-color;
@@ -22,6 +22,7 @@ $line-height-base: 1.55;
     font-display: swap;
   }
 }
+@include face("Source Sans 3", SourceSans3, 700);
 @include face(Recursive, Recursive, 300 1000);
 @include face("Atkinson Hyperlegible Next", Atkinson, 100 900);
 @include face(OpenMono, OpenMono-Regular, 400);
@@ -34,6 +35,14 @@ body {
 h1,
 h2,
 h3,
+h4,
+h5,
+h6 {
+  font-family: $headings-font-family;
+  font-weight: $headings-font-weight;
+  letter-spacing: -0.043em;
+  line-height: 1.1;
+}
 .navbar-title,
 .nav-footer strong {
   font-family: Recursive, sans-serif;
