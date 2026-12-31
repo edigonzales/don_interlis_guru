@@ -5,7 +5,7 @@ $charcoal: #2c3035;
 $font-family-sans-serif: "Atkinson Hyperlegible Next", Arial, sans-serif;
 $font-family-monospace: OpenMono, monospace;
 $headings-font-family: Recursive, sans-serif;
-$headings-font-weight: 750;
+$headings-font-weight: 800;
 $border-color: #dde1e6;
 $navbar-bg: white;
 $navbar-fg: $body-color;
@@ -37,16 +37,12 @@ h3,
 .navbar-title,
 .nav-footer strong {
   font-family: Recursive, sans-serif;
-  font-weight: $headings-font-weight;
+  font-weight: 800;
   font-variation-settings:
     "CASL" 0.34,
     "MONO" 0;
   letter-spacing: -0.043em;
   line-height: 1.1;
-}
-.navbar-title,
-.nav-footer strong {
-  font-weight: 800;
 }
 main:not(:has(.play)) :is(h1, h2, h3),
 .navbar-title,

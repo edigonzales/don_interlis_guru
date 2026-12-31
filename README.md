@@ -69,7 +69,7 @@ python3 -m venv .work/fonts-env
 .work/fonts-env/bin/python scripts/fonts.py
 ```
 
-The script checks umlauts and axes before and after conversion. Recursive fixes MONO at 0, upright, and preserves CASL and wght. Heading weight 750, wordmark weight 800 and CASL 0.34 give slightly more casual outlines than the weight-only prototype. The browser test compares both extremes before restoring 0.34. Quarto copies WOFF2 files next to the compiled theme. The licences stay under `assets/fonts/`.
+The script checks umlauts and axes before and after conversion. Recursive fixes MONO at 0, upright, and preserves CASL and wght. Weight 800 and CASL 0.34 give slightly more casual outlines than the weight-only prototype. The browser test compares both extremes before restoring 0.34. Quarto copies WOFF2 files next to the compiled theme. The licences stay under `assets/fonts/`.
 
 ### TeaVM WasmGC
 
