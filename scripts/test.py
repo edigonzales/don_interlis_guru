@@ -139,11 +139,12 @@ with sync_playwright() as p:
     buildings = source.input_value()
     assert len(workers) == 1
     assert len([u for u, m in requests if u.endswith(".wasm")]) == 1
-    for font in ["Public Sans", "Recursive", "Atkinson Hyperlegible Next", "OpenMono"]:
+    for font in ["Public Sans", "Recursive", "OpenMono"]:
         assert tab.evaluate(
             'name=>[...document.fonts].some(f=>f.family.includes(name) && f.status==="loaded")',
             font,
         )
+    assert "Public Sans" in loc("body").evaluate("el=>getComputedStyle(el).fontFamily")
     for heading in loc("main h1, main h2").all():
         expect(heading).to_have_css("font-weight", "700")
         assert "Public Sans" in heading.evaluate("el=>getComputedStyle(el).fontFamily")
