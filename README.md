@@ -73,7 +73,7 @@ The script checks umlauts and axes before and after conversion. Recursive fixes 
 
 ### TeaVM WasmGC
 
-The pinned runtime in `assets/browser/` includes local changes to syntax diagnostics and the Web bridge. The [manifest](assets/browser/build-manifest.json) records the base revisions of Web (`aed08a589a56d9940197fdc037cae1b83bbb97c8`) and Compiler (`8cc5062e346fe735a20240828d39421b678066a4`), API 0.25, protocol `interlis.compiler/3.1` and diagnostic catalog v5. The build predates the commits that capture the source changes ([Web f9513b7](https://github.com/edigonzales/interlis-web/commit/f9513b7) and [Compiler 2febed35](https://github.com/edigonzales/interlis-compiler/commit/2febed35)). Use the checked-in assets and verify their checksums for an identical runtime.
+The runtime in `assets/browser/` comes from [interlis-web CI run 52972850057, attempt 3](https://github.com/edigonzales/interlis-web/actions/runs/52972850057/attempts/3). The [manifest](assets/browser/build-manifest.json) records Web `f9513b72c1d8de4cf2e96fc52d4723fe1713154a`, Compiler `2febed35e80db538309f26de87932f6d0f02c369`, API 0.25, protocol `interlis.compiler/3.1` and diagnostic catalog v5. Use the checked-in assets and verify their checksums for an identical runtime.
 
 The editor displays the bridge's English `message` and optional `hint` as plain text. It uses the returned source range for navigation, including zero-length insertion points. When updating the runtime, verify these fields with the browser suite. Gradle resolves moving SOGEO snapshots, so check both Web and Compiler revisions.
 

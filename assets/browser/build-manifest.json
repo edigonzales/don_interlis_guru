@@ -1,5 +1,5 @@
 {
-  "webGitCommit": "aed08a589a56d9940197fdc037cae1b83bbb97c8",
+  "webGitCommit": "f9513b72c1d8de4cf2e96fc52d4723fe1713154a",
   "schemaVersion": "4.0",
   "versions": {
     "tool": "interlis-compiler",
@@ -10,9 +10,9 @@
     "languageProfiles": "2.3, 2.4",
     "formatVersion": "2.0",
     "diagramSchemaVersion": "1.0",
-    "gitCommit": "8cc5062e346fe735a20240828d39421b678066a4"
+    "gitCommit": "2febed35e80db538309f26de87932f6d0f02c369"
   },
-  "gitCommit": "8cc5062e346fe735a20240828d39421b678066a4",
+  "gitCommit": "2febed35e80db538309f26de87932f6d0f02c369",
   "artifacts": {
     "interlis-wasm-teavm/build/web/interlis-compiler.wasm": "59c1cdd3dbc429bc286710457dd44539cbfaf44cd2a2a6e417d4f230f5cc7fba",
     "interlis-wasm-teavm/build/web/interlis-compiler.wasm-runtime.js": "d81c1f2df55a6bf5a2806346907000a06743542db279d80e49ceea6f87ef7406"
