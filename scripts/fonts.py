@@ -8,7 +8,6 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 recursive = "arrowtype/recursive/6d491202cea5cf6a493ef710cbef2527b9b08939/"
-public_sans = "google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/publicsans/"
 mono = (
     "anomalyco/opencode/50c886a41f9b559290ed779ad8bf5e076d32f646/packages/desktop/apps/"
 )
@@ -34,7 +33,6 @@ for name, url in [
         recursive
         + "fonts/ArrowType-Recursive-1.085/Recursive_Desktop/Recursive_VF_1.085.ttf",
     ),
-    ("PublicSans", public_sans + "PublicSans[wght].ttf"),
     ("OpenMono-Regular", mono + "web/fonts/OpenMono-Regular.woff2"),
     ("OpenMono-Bold", mono + "web/fonts/OpenMono-Bold.woff2"),
 ]:
@@ -55,7 +53,6 @@ for name, url in [
         assert {"CASL", "wght"} <= axes
 
 for name, url in [
-    ("PublicSans", public_sans + "OFL.txt"),
     ("Recursive", recursive + "OFL.txt"),
     ("OpenMono", mono + "desktop/assets/fonts/OpenMono-OFL.txt"),
 ]:

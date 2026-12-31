@@ -2,7 +2,7 @@
 $primary: #0a4a86;
 $body-color: #34393f;
 $charcoal: #2c3035;
-$font-family-sans-serif: "Public Sans", Arial, sans-serif;
+$font-family-sans-serif: Recursive, Arial, sans-serif;
 $font-family-monospace: OpenMono, monospace;
 $headings-font-family: $font-family-sans-serif;
 $headings-font-weight: 700;
@@ -22,12 +22,12 @@ $line-height-base: 1.55;
     font-display: swap;
   }
 }
-@include face("Public Sans", PublicSans, 100 900);
 @include face(Recursive, Recursive, 300 1000);
 @include face(OpenMono, OpenMono-Regular, 400);
 @include face(OpenMono, OpenMono-Bold, 700);
 
 body {
+  font-variation-settings: "CASL" 0;
   font-size: 17px;
   overflow-wrap: anywhere;
 }

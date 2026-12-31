@@ -61,7 +61,7 @@ Keep all reserve motifs in the archive outside the published tree. Use external 
 
 ### Fonts
 
-The exact upstream revisions and paths are pinned in [scripts/fonts.py](scripts/fonts.py). It downloads [Public Sans](https://github.com/google/fonts/tree/main/ofl/publicsans), [Recursive 1.085](https://github.com/arrowtype/recursive) and [OpenMono](https://github.com/anomalyco/opencode), with their OFL texts. Use curl and a temporary virtual environment. Review new upstream revisions before changing pins.
+The exact upstream revisions and paths are pinned in [scripts/fonts.py](scripts/fonts.py). It downloads [Recursive 1.085](https://github.com/arrowtype/recursive) and [OpenMono](https://github.com/anomalyco/opencode), with their OFL texts. Use curl and a temporary virtual environment. Review new upstream revisions before changing pins.
 
 ```sh
 python3 -m venv .work/fonts-env
@@ -69,7 +69,7 @@ python3 -m venv .work/fonts-env
 .work/fonts-env/bin/python scripts/fonts.py
 ```
 
-The script checks umlauts and axes before and after conversion. Recursive fixes MONO at 0, upright, and preserves CASL and wght. Public Sans uses variable weights for body text (400), navigation (600) and headings (700). On the wordmark, weight 800 and CASL 0.34 give slightly more casual outlines than the weight-only prototype. The browser test compares both extremes before restoring 0.34. Quarto copies WOFF2 files next to the compiled theme. The licences stay under `assets/fonts/`.
+The script checks umlauts and axes before and after conversion. Recursive fixes MONO at 0, upright, and preserves CASL and wght. Recursive uses CASL 0 and variable weights for body text (400), navigation (600) and headings (700). On the wordmark, weight 800 and CASL 0.34 give slightly more casual outlines than the weight-only prototype. The browser test compares both extremes before restoring 0.34. Quarto copies WOFF2 files next to the compiled theme. The licences stay under `assets/fonts/`.
 
 ### TeaVM WasmGC
 
