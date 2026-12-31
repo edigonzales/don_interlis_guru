@@ -1,0 +1,31 @@
+---
+title: INTERLIS DB
+sidebar-title: Database
+description: Create tables from a model, load an XTF delivery and export the stored objects.
+---
+
+Create tables from a model, load an XTF delivery and export the stored objects. The CLI targets GeoPackage and PostgreSQL with PostGIS.
+
+**Requirements.** Use JDK 25 and a POSIX shell in the DB checkout. Clone interlis-transfer and interlis-validator next to it for the composite Gradle build. This GeoPackage exercise runs without a database server.
+
+[Repository ↗](https://github.com/edigonzales/interlis-db) · [Documentation ↗](https://github.com/edigonzales/interlis-db/blob/main/docs/usage/database.md)
+
+## Round-trip BaseMapping24
+
+```sh
+./gradlew --include-build ../interlis-transfer --include-build ../interlis-validator :interlis-db:installDist
+cli=interlis-db/build/install/interlis-db/bin/interlis-db
+data=interlis-db/src/dbTestSupport/resources
+work=$(mktemp -d)
+"$cli" schemaimport --gpkg "$work/demo.gpkg" --model BaseMapping24 "$data/BaseMapping24.ili"
+"$cli" import --gpkg "$work/demo.gpkg" --model BaseMapping24 "$data/BaseMapping24.xtf"
+"$cli" export --gpkg "$work/demo.gpkg" --model BaseMapping24 "$work/export.xtf"
+```
+
+Inspect `$work/demo.gpkg` in a GIS. The exported `$work/export.xtf` contains a basket of the `Data` topic. Schema import establishes the mapping before any objects arrive.
+
+## Check identity before reuse
+
+The reference profile follows ili2gpkg and ili2pg 5.5.2 for the documented mappings. Without extra identity columns, expect new IDs on export. Plan basket storage and use `--create-tid-col` at schema creation when you need original transfer IDs. Check the [mapping limits](https://github.com/edigonzales/interlis-db/blob/main/docs/usage/database.md#referenzprofil) for your model.
+
+[Validate the exported transfer](../validator/index.qmd) with the matching BaseMapping24 model available.

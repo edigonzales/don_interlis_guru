@@ -1,0 +1,27 @@
+---
+title: INTERLIS Compiler
+sidebar-title: Compiler
+description: Check an INTERLIS model offline with the compiler CLI.
+---
+
+Check the syntax and meaning of an INTERLIS 2.3 or 2.4 model before you share it. The compiler resolves names and types, including the classes and domains used by attributes.
+
+**Requirements.** The platform ZIP includes Java 25. To build the CLI below, use JDK 25 and the Gradle wrapper in the compiler checkout.
+
+[Repository ↗](https://github.com/edigonzales/interlis-compiler) · [Documentation ↗](https://github.com/edigonzales/interlis-compiler/blob/main/docs/usage/compiler.md)
+
+## Check Base offline
+
+```sh
+./gradlew :interlis-compiler-cli:installDist
+interlis-compiler-cli/build/install/interlis-compiler/bin/interlis-compiler \
+  check --offline testdata/models/base24.ili
+```
+
+The model declared in `base24.ili` is **Base**. Its `Count` domain allows integers from 0 to 999. The check finishes with exit code **0**. Use `echo $?` immediately afterwards to see the code. Offline mode prevents remote model lookup.
+
+Try changing a type name in a copy and rerun the check with that path. Follow the reported source location to correct the reference.
+
+## Next step
+
+[Embed the same compiler in a browser](../web/index.qmd) or [validate a transfer](../validator/index.qmd).

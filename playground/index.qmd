@@ -1,0 +1,23 @@
+---
+pagetitle: INTERLIS Playground
+description: Edit an INTERLIS 2.3 or 2.4 model and run the Java compiler.
+page-layout: full
+sidebar: false
+title-block-style: none
+---
+
+::: {.wrap .play}
+::: {.play-head}
+<div class="art"><img src="../assets/illustrations/don-interlis-laptop-transparent.svg" width="1536" height="1024" alt=""></div>
+
+::: {}
+# Playground.
+
+Edit an INTERLIS 2.3 or 2.4 model and run the Java compiler.
+:::
+:::
+
+{{< include ../_editor.qmd >}}
+
+Use one self-contained model. Imports are not fetched. For multiple files, use the [Compiler CLI](../tools/compiler/index.qmd). For XTF, use the [Validator](../tools/validator/index.qmd).
+:::

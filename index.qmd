@@ -1,0 +1,45 @@
+---
+pagetitle: Java tools for INTERLIS
+description: Compile models, validate XTF and work with spatial databases.
+page-layout: full
+sidebar: false
+---
+
+::: {.wrap}
+::: {.hero}
+::: {.intro}
+[don.interlis.guru]{.eyebrow}
+
+# Java tools for<br>[INTERLIS]{.blue}.
+
+[Compile models, validate XTF and work with spatial databases.]{.lead-text}
+
+[Try in browser [→]{aria-hidden="true"}](playground/index.qmd){.action .primary} [Browse tools](tools/index.qmd){.action}
+:::
+
+<div class="art"><img src="assets/illustrations/don-interlis-hat-tip.svg" width="1536" height="1024" loading="eager" fetchpriority="high" alt="Don Interlis tipping his hat in greeting."></div>
+:::
+
+{{< include _editor.qmd >}}
+
+::: {.tool-section}
+[The toolkit]{.eyebrow}
+
+## Meet the tools
+
+{{< include _tools.qmd >}}
+:::
+
+::: {.guide-banner}
+::: {}
+[Learn with Don Interlis]{.eyebrow}
+
+## Field Guide
+
+Learn INTERLIS one small model at a time.
+
+[Browse chapters →](field-guide/index.qmd){.action .primary}
+:::
+<div class="art"><img src="assets/illustrations/don-interlis-field-guide.svg" width="1536" height="1024" alt="" loading="lazy"></div>
+:::
+:::

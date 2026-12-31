@@ -1,0 +1,51 @@
+---
+title: INTERLIS Web
+sidebar-title: Web
+description: Run the Java compiler in a browser worker.
+---
+
+Run the Java compiler in a browser worker. The TypeScript client manages the session and communicates with the TeaVM WasmGC runtime.
+
+**Requirements.** Build with JDK 25, Node.js 24.22.0 and npm in the Web checkout. Gradle resolves SOGEO snapshots. The finished package needs a static HTTP server and a browser with WebAssembly GC.
+
+[Repository ↗](https://github.com/edigonzales/interlis-web) · [Documentation ↗](https://github.com/edigonzales/interlis-web/blob/main/docs/usage/browser.md)
+
+## Build and serve the browser package
+
+```sh
+npm ci --prefix interlis-wasm-teavm
+./gradlew "-PnodeExecutable=$(command -v node)" :interlis-wasm-teavm:prepareBrowserHarness
+jwebserver -p 8080 -d "$PWD/interlis-wasm-teavm/build/web"
+```
+
+Open [the local demo](http://127.0.0.1:8080/). Keep the worker, modules, runtime, licences and Wasm file together. Serve Wasm as `application/wasm`.
+
+## Compile from a module
+
+Place this module beside `compiler-client.js` and load it from your own HTML with `type="module"`. Pass the contents of a self-contained model to `check`. The default client starts a worker relative to its module.
+
+```js
+import { CompilerClient } from './compiler-client.js';
+
+export async function check(text) {
+  const client = new CompilerClient();
+  const sourceId = 'memory:/model.ili';
+  try {
+    const session = await client.openSession({ sources: [{ sourceId, text }] });
+    try {
+      return await client.compile(session, {
+        expectedWorkspaceRevision: client.state(session).workspaceRevision,
+        roots: [{ kind: 'bySource', source: sourceId }]
+      });
+    } finally {
+      await client.closeSession(session);
+    }
+  } finally {
+    await client.dispose();
+  }
+}
+```
+
+With [Buildings](../../assets/examples/Buildings.ili), the returned object's `outcome` is `succeeded`. For an editor, reuse the client across checks and request the diagram before closing the session.
+
+[Inspect the live JSON in the Playground](../../playground/index.html?example=buildings).

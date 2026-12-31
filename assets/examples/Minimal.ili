@@ -1,0 +1,4 @@
+INTERLIS 2.4;
+MODEL Demo AT "https://interlis.guru"
+  VERSION "1.0" =
+END Demo.

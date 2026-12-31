@@ -1,0 +1,13 @@
+::: {.tool-list}
+[[]{.bi .bi-file-earmark-code aria-hidden="true"} **Compiler** [Check models and inspect their structure.]{.task} [CLI · Desktop · Java · WASM]{.platform}](/tools/compiler/index.qmd)
+
+[[]{.bi .bi-clipboard-check aria-hidden="true"} **Validator** [Check XTF deliveries against your models.]{.task} [CLI · Java]{.platform}](/tools/validator/index.qmd)
+
+[[]{.bi .bi-arrow-left-right aria-hidden="true"} **Transfer** [Read and write XTF in Java.]{.task} [Java SDK]{.platform}](/tools/transfer/index.qmd)
+
+[[]{.bi .bi-database aria-hidden="true"} **Database** [Move data between XTF, GeoPackage and PostGIS.]{.task} [CLI]{.platform}](/tools/db/index.qmd)
+
+[[]{.bi .bi-diagram-3 aria-hidden="true"} **Explorer** [Follow references and query objects with IQL.]{.task} [Desktop · DBeaver · Java]{.platform}](/tools/explorer/index.qmd)
+
+[[]{.bi .bi-window aria-hidden="true"} **Web** [Embed the Java compiler in a browser.]{.task} [WASM · TypeScript]{.platform}](/tools/web/index.qmd)
+:::

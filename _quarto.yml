@@ -1,0 +1,79 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: python3 scripts/examples.py
+  render:
+    - index.qmd
+    - get-started/index.qmd
+    - tools/**/*.qmd
+    - tools/index.qmd
+    - playground/index.qmd
+    - field-guide/*.qmd
+    - 404.qmd
+  resources:
+    - /assets/browser/**
+    - /assets/js/**
+    - /assets/illustrations/**
+    - /assets/examples/**
+    - /assets/fonts/*.txt
+    - /LICENSE
+
+lang: en
+website:
+  title: Don Interlis
+  site-url: https://don.interlis.guru
+  favicon: assets/site-logo.png
+  search:
+    type: overlay
+    keyboard-shortcut: ["/", "s"]
+  navbar:
+    background: white
+    logo: assets/site-logo.png
+    logo-alt: INTERLIS
+    collapse-below: md
+    right:
+      - text: Get Started
+        href: get-started/index.qmd
+      - text: Tools
+        href: tools/index.qmd
+      - text: Playground
+        href: playground/index.qmd
+      - text: Field Guide
+        href: field-guide/index.qmd
+      - text: GitHub
+        aria-label: INTERLIS Compiler on GitHub
+        icon: github
+        href: https://github.com/edigonzales/interlis-compiler
+  sidebar:
+    - title: Tools
+      contents:
+        - tools/index.qmd
+        - tools/compiler/index.qmd
+        - tools/validator/index.qmd
+        - tools/transfer/index.qmd
+        - tools/db/index.qmd
+        - tools/explorer/index.qmd
+        - tools/web/index.qmd
+    - title: Field Guide
+      contents:
+        - field-guide/index.qmd
+        - field-guide/first-model.qmd
+        - field-guide/compiler-error.qmd
+        - field-guide/parcel-model.qmd
+  page-footer:
+    left: "**Don Interlis** &nbsp; © Stefan Ziegler"
+    right:
+      - field-guide/index.qmd
+      - text: WebAssembly
+        href: tools/web/index.qmd
+      - text: Sources & licences
+        href: tools/index.qmd#sources
+format:
+  html:
+    theme: [default, theme.scss]
+    toc: false
+    code-copy: true
+    lightbox: false
+    anchor-sections: false
+    canonical-url: true
+    include-in-header: _noscript.html

@@ -1,0 +1,28 @@
+---
+title: Read a compiler error
+description: Trace a syntax diagnostic to an unfinished attribute declaration.
+---
+
+[Chapter 02 · INTERLIS 2.4]{.eyebrow}
+
+Learn to work backwards from a diagnostic. Each attribute declaration ends with a semicolon. In this version of Buildings, the compiler reaches a new name while it is still reading the previous declaration.
+
+```{.text model="FindError.ili"}
+```
+
+[Open in Playground →](../playground/index.html?example=find-error){.action .primary}
+
+## Try it yourself
+
+1. Open **Find the error** and read the failed result.
+2. Select the diagnostic. The editor highlights `Height`.
+3. Add a semicolon immediately after `TEXT*100` on the preceding line. Choose **Compile**.
+
+**Expected result.** The syntax error disappears. Both attributes appear in Structure.
+
+::: {.tip}
+**Don’s tip**<br>
+A diagnostic marks where the compiler first ran out of valid choices. If an attribute looks correct, check the end of the line above it.
+:::
+
+[← 01 First model](first-model.qmd) · [03 Inspect a parcel model →](parcel-model.qmd)

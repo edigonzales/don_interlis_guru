@@ -1,0 +1,20 @@
+---
+title: Start with a model.
+description: Check an INTERLIS model, validate an XTF delivery and put the data to work.
+sidebar: false
+toc: true
+---
+
+An INTERLIS model defines the rules for your data. A transfer file carries the actual objects. These three exercises use independent datasets so you can run each one on its own.
+
+## 1. Compile a model
+
+Open [Buildings in the Playground](../playground/index.html?example=buildings). The input is a single `.ili` file. Choose **Compile**, then **Structure**. You should see a class called **Building** with a required name and a height range. No buildings have been measured or checked yet.
+
+## 2. Validate a delivery
+
+Use the [Validator](../tools/validator/index.qmd) with its own `matching-elevations.xtf` fixture and local model. XTF is the XML transfer format for INTERLIS. Run the offline check and look for `passed` and zero violations. For a delivery of your own, check the scope and diagnostics before accepting the data.
+
+## 3. Use the objects
+
+For a GIS, follow the [Database example](../tools/db/index.qmd). Its separate BaseMapping24 model defines the tables. Import the matching transfer and export a fresh XTF file. To investigate links between objects instead, open the [Explorer sample](../tools/explorer/index.qmd) and follow a reference to its parent.

@@ -1,0 +1,24 @@
+---
+pagetitle: Tools for INTERLIS.
+sidebar-title: All tools
+description: Choose an INTERLIS task and find its Java, desktop, CLI or browser tool.
+page-layout: full
+sidebar: false
+title-block-style: none
+---
+
+::: {.wrap .overview}
+# Tools for INTERLIS.
+
+Choose a task to see an example, installation steps and the source repository.
+
+{{< include ../_tools.qmd >}}
+
+## Sources and licences {#sources}
+
+[Site licence](/LICENSE) · [INTERLIS logo](https://docs.interlis.guru/site-assets/site-logo.png) · Swiss Poster illustrations supplied by Stefan Ziegler.
+
+Fonts under the SIL Open Font License — [Recursive](/assets/fonts/Recursive-OFL.txt), [Atkinson Hyperlegible Next](/assets/fonts/Atkinson-OFL.txt) and [OpenMono](/assets/fonts/OpenMono-OFL.txt).
+
+[Browser build manifest](/assets/browser/build-manifest.json) · [INTERLIS Web](/assets/browser/LICENSE) · [Unicode](/assets/browser/UNICODE-LICENSE.txt) · [ANTLR](/assets/browser/licenses/ANTLR-BSD-3-Clause.txt) · [Runtime licence](/assets/browser/licenses/LICENSE) · [Notices](/assets/browser/licenses/NOTICE)
+:::

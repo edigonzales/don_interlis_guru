@@ -1,0 +1,28 @@
+---
+title: Inspect a parcel model
+description: Add a city to Owner and inspect two classes in an INTERLIS 2.3 topic.
+---
+
+[Chapter 03 · INTERLIS 2.3]{.eyebrow}
+
+Learn how the enclosing class determines where an attribute belongs. The Cadastre topic contains **Parcel** and **Owner**. Every parcel needs a number. Owner has a name but no address information yet.
+
+```{.text model="Parcels.ili"}
+```
+
+[Open in Playground →](../playground/index.html?example=parcels){.action .primary}
+
+## Try it yourself
+
+1. Open **Structure** and select **Owner**.
+2. Insert `City : TEXT*80;` on a new line after the Name declaration, before `END Owner;`.
+3. Choose **Compile** and reopen **Structure**.
+
+**Expected result.** Owner now has an optional City of up to 80 characters. The attributes of Parcel stay unchanged.
+
+::: {.tip}
+**Don’s tip**<br>
+Sharing a topic creates no relationship between the classes. To record which owner holds a parcel, define an association with roles.
+:::
+
+[← 02 Compiler error](compiler-error.qmd) · [Back to Field Guide →](index.qmd)

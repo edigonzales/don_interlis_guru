@@ -1,0 +1,26 @@
+---
+title: INTERLIS Validator
+sidebar-title: Validator
+description: Check the objects in an XTF delivery against the model.
+---
+
+Check the objects in an XTF delivery against the model. A model can compile successfully while an object violates a geometry rule.
+
+**Requirements.** The platform ZIP includes Java 25. For this example, use JDK 25 and the Gradle wrapper in the validator checkout. Keep the local models beside the test data.
+
+[Repository ↗](https://github.com/edigonzales/interlis-validator) · [Documentation ↗](https://github.com/edigonzales/interlis-validator/blob/main/docs/usage/validator.md)
+
+## Check matching elevations
+
+```sh
+./gradlew :interlis-validator-cli:installDist
+interlis-validator-cli/build/install/interlis-validator/bin/interlis-validator \
+  --offline --json \
+  interlis-validator-cli/src/test/resources/geometry/area-elevation-24/matching-elevations.xtf
+```
+
+The JSON report contains `"status": "passed"`, `"objects": 2` and `"violations": 0`. The scope is the supplied dataset. For a failed check, inspect the diagnostics and any unchecked rules before editing an object.
+
+## Next step
+
+[Inspect references in Explorer](../explorer/index.qmd) using its separate relations fixture.

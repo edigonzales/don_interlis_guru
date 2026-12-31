@@ -1,0 +1,51 @@
+```{=html}
+<section class="lab" aria-label="INTERLIS compiler">
+  <div class="toolbar">
+    <h2>Compile a model</h2><span class="badge-wasm">WebAssembly</span>
+    <div class="controls">
+      <select id="example" aria-label="Example">
+        <option value="buildings">Buildings</option>
+        <option value="parcels">Parcels</option>
+        <option value="minimal">Minimal</option>
+        <option value="find-error">Find the error</option>
+        <option value="local" disabled hidden>Local file</option>
+      </select>
+      <button id="reset">Reset</button>
+      <button id="compile" class="primary" aria-keyshortcuts="Control+Enter Meta+Enter"><i class="bi bi-play-fill" aria-hidden="true"></i> Compile</button>
+    </div>
+  </div>
+  <div id="notice" role="alert"></div>
+  <div class="panes">
+    <div>
+      <div class="bar">
+        <strong id="filename"></strong>
+        <input hidden type="file" id="file" accept=".ili">
+        <button id="open">Open .ili</button><button id="save">Save</button>
+      </div>
+      <div class="source">
+        <pre id="numbers" aria-hidden="true"></pre>
+        <pre id="paint" aria-hidden="true"></pre>
+        <textarea id="source" aria-label="INTERLIS model" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+      </div>
+    </div>
+    <div>
+      <div class="bar" role="tablist" aria-label="Compiler output">
+        <button role="tab" aria-controls="result" aria-selected="true">Result</button>
+        <button role="tab" aria-controls="structure" aria-selected="false" tabindex="-1">Structure</button>
+        <button role="tab" aria-controls="json" aria-selected="false" tabindex="-1">JSON</button>
+      </div>
+      <div role="tabpanel" tabindex="0" aria-label="Result" id="result"><div role="status" id="status"></div><div id="diagnostics"></div>
+        <a hidden id="cli" href="/tools/compiler/index.html">Use the Compiler CLI instead</a>
+      </div>
+      <div hidden role="tabpanel" tabindex="0" aria-label="Structure" id="structure"></div>
+      <pre hidden role="tabpanel" tabindex="0" aria-label="JSON" id="json"></pre>
+    </div>
+  </div>
+  <div class="lab-foot"><span>Runs locally in your browser · TeaVM WasmGC</span><kbd>Ctrl / ⌘ + Enter</kbd>
+    <a id="full" href="/playground/index.html">Full playground ↗</a>
+  </div>
+</section>
+<script type="module" src="/assets/js/editor.js"></script>
+```
+
+<noscript>Enable JavaScript for local compilation. <a href="/assets/examples/Buildings.ili">Read Buildings.ili</a></noscript>

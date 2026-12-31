@@ -1,0 +1,29 @@
+---
+title: INTERLIS Object Explorer
+sidebar-title: Explorer
+description: Inspect XTF objects, follow their references and ask questions with INTERLIS Query Language (IQL).
+---
+
+Inspect XTF objects, follow their references and ask questions with INTERLIS Query Language (IQL).
+
+**Requirements.** Use JDK 25 with JAVA_HOME set and the wrapper in the Explorer checkout. The Swing example needs a desktop.
+
+[Repository ↗](https://github.com/edigonzales/interlis-explorer) · [Documentation ↗](https://github.com/edigonzales/interlis-explorer/blob/main/docs/usage/swing.md)
+
+## Open the relations demo
+
+```sh
+./gradlew :interlis-explorer-gui:run
+```
+
+Choose **Open dataset…** and select `testdata/reference/iox/ili24/relations-demo.xtf`. Keep `RelationsDemo.ili` in the same directory. Run this in the IQL editor.
+
+```sql
+SELECT i->title FROM RelationsDemo.Data.Item i ORDER BY i->title;
+```
+
+The two rows read **Item with an unresolved reference** and **Item with relationships**. Inspect the details of the first item. Its owner points to `p404`, deliberately absent from this fixture. In the second item, the owner resolves to `p1`, titled **Parent**.
+
+## Next step
+
+[Explore IQL paths](https://github.com/edigonzales/interlis-explorer/blob/main/docs/usage/iql.md) or [install the DBeaver integration](https://github.com/edigonzales/interlis-explorer/blob/main/docs/usage/dbeaver.md).

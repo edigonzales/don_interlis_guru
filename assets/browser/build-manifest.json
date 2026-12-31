@@ -1,0 +1,98 @@
+{
+  "webGitCommit": "aed08a589a56d9940197fdc037cae1b83bbb97c8",
+  "schemaVersion": "4.0",
+  "versions": {
+    "tool": "interlis-compiler",
+    "version": "0.2.0-SNAPSHOT",
+    "apiVersion": "0.25",
+    "diagnosticCatalogVersion": "interlis-diagnostics/v4",
+    "protocol": "interlis.compiler/3.1",
+    "languageProfiles": "2.3, 2.4",
+    "formatVersion": "2.0",
+    "diagramSchemaVersion": "1.0",
+    "gitCommit": "990dad26c0c82b57f89b1d0ef77e910d3b75912d"
+  },
+  "gitCommit": "990dad26c0c82b57f89b1d0ef77e910d3b75912d",
+  "artifacts": {
+    "interlis-wasm-teavm/build/web/interlis-compiler.wasm": "7dd3ac7475d652e95de2af07ab20cab4d7ff9a38b557a269522dec733f168b99",
+    "interlis-wasm-teavm/build/web/interlis-compiler.wasm-runtime.js": "d81c1f2df55a6bf5a2806346907000a06743542db279d80e49ceea6f87ef7406"
+  },
+  "resources": {
+    "LICENSE": {
+      "sha256": "91904e7f7a936e2f873b6c7d893b34ecc43fa9f2beffe96a9d8e24c9ad449798",
+      "bytes": 1071
+    },
+    "UNICODE-LICENSE.txt": {
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "bytes": 1995
+    },
+    "browser-client-contract.js": {
+      "sha256": "8eb21bca8037cade202b32ca770130bdd2b0bae0dda37180dc72fdf622d68031",
+      "bytes": 10833
+    },
+    "client.js": {
+      "sha256": "52449b07816d5460082b621cf3fab7772685f3b0777d67e6769094c25c80da59",
+      "bytes": 12509
+    },
+    "compiler-client.js": {
+      "sha256": "ad98cbb2278685639f6b627cee29fa222fe28144633e54ab25970a16c41bfeef",
+      "bytes": 26126
+    },
+    "index.html": {
+      "sha256": "633425d9abda58a600b380424127c18e4a2f74df808e1cf2f5402451358e234d",
+      "bytes": 1549
+    },
+    "interlis-compiler.wasm": {
+      "sha256": "7dd3ac7475d652e95de2af07ab20cab4d7ff9a38b557a269522dec733f168b99",
+      "bytes": 5058004
+    },
+    "interlis-compiler.wasm-runtime.js": {
+      "sha256": "d81c1f2df55a6bf5a2806346907000a06743542db279d80e49ceea6f87ef7406",
+      "bytes": 18389
+    },
+    "licenses/ANTLR-BSD-3-Clause.txt": {
+      "sha256": "3db1fb3ee79a4b4f9918fc4d0f6133bf18a3cf787f126cd22f8aa9b862281c0c",
+      "bytes": 1480
+    },
+    "licenses/LICENSE": {
+      "sha256": "f5ec69b094d025491e0402e5c76aea76feba4bcaba1d9b49d29c4e11acf74c15",
+      "bytes": 1089
+    },
+    "licenses/NOTICE": {
+      "sha256": "6222fc8a2e1d4de96ee4c94f85bd4f713c9144acf912ac1c8ea2406ced21a8e2",
+      "bytes": 792
+    },
+    "package.json": {
+      "sha256": "90a49a3d617d72a1879ea12643f75ee703e8864de55db8102d270297f5c5b5a5",
+      "bytes": 257
+    },
+    "schemas/diagram-document-1.0.schema.json": {
+      "sha256": "69a54bc14f8c9a069c7a74c45caddcb3b70af453d5940fb756d57bdd4bb58d47",
+      "bytes": 12022
+    },
+    "schemas/diagram-options-1.0.schema.json": {
+      "sha256": "825c35756a4c00f743bdbacc0700def78b871d75f2b7c74c06a1daabbfd87b91",
+      "bytes": 2423
+    },
+    "types/interlis-wasm-teavm/build/diagram/diagram-document.d.ts": {
+      "sha256": "c6a994a510a64f06b844ad0009aff4dcff65d145fd423fe65f64ad441757bfc9",
+      "bytes": 5035
+    },
+    "types/interlis-wasm-teavm/src/main/typescript/compiler-client.d.ts": {
+      "sha256": "a24d2f18705ead5e7246383f6261b1b5fe7ca73b63b371b93c2a6501d1ce8335",
+      "bytes": 2718
+    },
+    "types/interlis-wasm-teavm/src/main/typescript/compiler-protocol.d.ts": {
+      "sha256": "ac66318fe51d2c2699310413a4fb6dd96bbd5862a852284d5e4ba1b601ce5be6",
+      "bytes": 10209
+    },
+    "types/interlis-wasm-teavm/src/main/typescript/worker-host.d.ts": {
+      "sha256": "9affba43f8c0980adc5184a72928ad50b6e3daa7e74f2868bcbff1db300f3253",
+      "bytes": 2126
+    },
+    "worker.js": {
+      "sha256": "3cdf3d39c5824e2d8f49637c4cc2aa7794e23bbde5fc4627aa8c8470810ed83a",
+      "bytes": 1331
+    }
+  }
+}

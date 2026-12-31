@@ -1,0 +1,9 @@
+_site/
+.work/
+.review/
+.DS_Store
+assets/examples/FindError.ili
+
+/.quarto/
+**/*.quarto_ipynb
+.ruff_cache/

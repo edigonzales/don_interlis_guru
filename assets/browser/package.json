@@ -1,0 +1,11 @@
+{
+  "name": "@interlis/compiler-browser",
+  "version": "0.2.0-SNAPSHOT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/interlis-wasm-teavm/src/main/typescript/compiler-client.d.ts",
+      "import": "./compiler-client.js"
+    }
+  }
+}

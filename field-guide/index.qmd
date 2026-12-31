@@ -1,0 +1,30 @@
+---
+pagetitle: Field Guide
+sidebar-title: Overview
+description: Learn INTERLIS one small model at a time.
+sidebar: false
+page-layout: full
+---
+
+::: {.wrap}
+::: {.guide-banner}
+::: {}
+[Learn with Don Interlis]{.eyebrow}
+
+# Field Guide
+
+Learn INTERLIS one small model at a time.
+
+[Start chapter 01 →](first-model.qmd){.action .primary}
+:::
+<div class="art"><img src="../assets/illustrations/don-interlis-field-guide.svg" width="1536" height="1024" alt=""></div>
+:::
+
+::: {.chapters}
+[01 &nbsp; **Compile your first model**](first-model.qmd)
+
+[02 &nbsp; **Read a compiler error**](compiler-error.qmd)
+
+[03 &nbsp; **Inspect a parcel model**](parcel-model.qmd)
+:::
+:::

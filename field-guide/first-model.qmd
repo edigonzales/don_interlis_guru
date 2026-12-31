@@ -1,0 +1,28 @@
+---
+title: Compile your first model
+description: Change a height range and check the Buildings model in your browser.
+---
+
+[Chapter 01 · INTERLIS 2.4]{.eyebrow}
+
+Learn to read an attribute declaration and check a change. The **Survey** topic groups related definitions. Inside it, **Building** describes a kind of object. Every building needs a name of at most 100 characters. Height is optional and has a numeric range.
+
+```{.text model="Buildings.ili"}
+```
+
+[Open in Playground →](../playground/index.html?example=buildings){.action .primary}
+
+## Try it yourself
+
+1. Choose **Compile** and open **Structure**.
+2. Select **Building** to find the class in the editor.
+3. Change the upper bound of Height from `500.00` to `750.00` and compile again.
+
+**Expected result.** The model still compiles. In Structure, Height now ends at 750.00.
+
+::: {.tip}
+**Don’s tip**<br>
+A successful compilation checks the rules you wrote. Use the [Validator](../tools/validator/index.qmd) to find out whether the heights in a real XTF delivery obey those rules.
+:::
+
+[← Field Guide](index.qmd) · [02 Read a compiler error →](compiler-error.qmd)

@@ -1,0 +1,47 @@
+---
+title: INTERLIS Transfer
+sidebar-title: Transfer
+description: Read and write XTF as a stream of Java events.
+---
+
+Read and write XTF as a stream of Java events. Use this API when your application needs individual objects without a database.
+
+**Requirements.** Use Java 25 and Gradle. A transfer plan maps wire names to model elements. Build it from the compiled schema or supply an existing plan.
+
+[Repository ↗](https://github.com/edigonzales/interlis-transfer) · [Documentation ↗](https://github.com/edigonzales/interlis-transfer/blob/main/docs/usage/sdk.md)
+
+## Add the XTF reader
+
+Add this dependency to your Gradle build. It is a moving snapshot.
+
+```gradle
+repositories {
+    maven { url = uri('https://jars.sogeo.services/snapshots/') }
+}
+dependencies {
+    implementation 'guru.interlis:interlis-xtf:0.3.0-SNAPSHOT'
+}
+```
+
+With an XTF 2.4 plan and input stream, this loop collects events in transfer order. Supply a `List<TransferEvent>` named `events`. The reader is in `guru.interlis.xtf24` and the token in `guru.interlis.execution`.
+
+```java
+try (var reader = new Xtf24Reader(plan, input)) {
+    for (var event = reader.readNext(CancellationToken.none()); event.isPresent();
+         event = reader.readNext(CancellationToken.none())) {
+        events.add(event.orElseThrow());
+    }
+}
+```
+
+Run the [consumer test](https://github.com/edigonzales/interlis-transfer/blob/main/interlis-xtf/src/test/java/guru/interlis/xtf24/Xtf24LibraryConsumerTest.java) in the Transfer checkout to exercise the reader together with a writer.
+
+```sh
+./gradlew :interlis-xtf:test --tests '*Xtf24LibraryConsumerTest'
+```
+
+The simple fixture yields two objects. The first has the title `Parent`. The suite also checks geometry and references. A decoded object may still violate a rule.
+
+## Next step
+
+Use `interlis-csv` to map columns to one flat model class or `interlis-datasets` to read an `ilidata.xml` catalogue. For dataset rules, use the [Validator](../validator/index.qmd).
